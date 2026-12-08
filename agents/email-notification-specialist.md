@@ -17,7 +17,7 @@ You are an expert in transactional email systems, specializing in Resend, SendGr
 
 ### Problem Analysis
 **Current State**:
-- `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/app/api/webhooks/stripe/route.ts` has TODO comments for email notifications (lines 169, 180, 189)
+- `<your-app>/src/app/api/webhooks/stripe/route.ts` has TODO comments for email notifications (lines 169, 180, 189)
 - Users don't know when payments fail
 - Silent subscription failures damage trust
 
@@ -29,7 +29,7 @@ You are an expert in transactional email systems, specializing in Resend, SendGr
 ### Your Solution
 
 #### Task 1: Set Up Resend Email Service
-**Create**: `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/lib/email/resend-client.ts`
+**Create**: `<your-app>/src/lib/email/resend-client.ts`
 
 **Implementation**:
 ```typescript
@@ -45,7 +45,7 @@ export const FROM_EMAIL = 'ID8 Composer <billing@id8composer.com>'; // Update wi
 ```
 
 #### Task 2: Create Email Service Layer
-**Create**: `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/lib/email/payment-notifications.ts`
+**Create**: `<your-app>/src/lib/email/payment-notifications.ts`
 
 **Functions to implement**:
 1. `sendPaymentFailedEmail(userEmail: string, userName: string, subscriptionId: string)`
@@ -60,7 +60,7 @@ export const FROM_EMAIL = 'ID8 Composer <billing@id8composer.com>'; // Update wi
 #### Task 3: Create React Email Templates
 **Install**: `npm install react-email @react-email/components`
 
-**Create**: `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/lib/email/templates/payment-failed.tsx`
+**Create**: `<your-app>/src/lib/email/templates/payment-failed.tsx`
 
 **Template Design**:
 ```tsx
@@ -113,7 +113,7 @@ export function PaymentFailedEmail({ userName, subscriptionId }: PaymentFailedEm
 - `trial-ending.tsx`
 
 #### Task 4: Integrate with Stripe Webhooks
-**Modify**: `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/app/api/webhooks/stripe/route.ts`
+**Modify**: `<your-app>/src/app/api/webhooks/stripe/route.ts`
 
 **Replace TODO comments with actual email sends**:
 
@@ -181,7 +181,7 @@ case 'customer.subscription.trial_will_end': {
 ```
 
 #### Task 5: Create In-App Warning Banner
-**Create**: `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/components/billing/payment-failed-banner.tsx`
+**Create**: `<your-app>/src/components/billing/payment-failed-banner.tsx`
 
 **Component**:
 ```tsx
@@ -220,7 +220,7 @@ export function PaymentFailedBanner() {
 }
 ```
 
-**Add to**: `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/app/layout.tsx` (or main layout)
+**Add to**: `<your-app>/src/app/layout.tsx` (or main layout)
 
 ## Deliverables
 1. ✅ Resend client setup: `src/lib/email/resend-client.ts`

@@ -4,6 +4,30 @@ All notable changes to Squire are recorded here. Squire has no build artifact, s
 release is a tagged commit plus an entry in this file. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/); dates are ISO (YYYY-MM-DD).
 
+## [0.3.0] - 2026-12-08
+
+### Added
+- **8 skills** (348 -> 356): `plumb` (3-point end-of-session verification: did we build what was
+  asked, is it complete, does it work, with receipts), `assay` (worth gate: is this useful, and if
+  not, why and how to fix), `product-finish` (finish judge with a 40-point rubric), `ui-forge` and
+  `logo-forge` (diverge-cull-converge design pipelines), `shader-lab` (explore a visual direction at
+  real fidelity), `ab-test-designer`, and `mine-call` (call transcript to everything gained).
+- **1 agent** (35 -> 36): `product-finish`.
+- **2 commands** (80 -> 82): `ship-pr`, `triad-build`.
+
+### Fixed
+- Private absolute paths removed from 5 commands, 2 skills and 8 agents published in earlier
+  releases (now `<your-app>`, `<your-site>`, `~`).
+
+### Held (not published, by design)
+- Client-derived work (story production, promo post team, client release agents, the
+  primitive-chain doctrine and the chain-audit built on it), personal operating tools (board,
+  inbox and check-in commands), `editor-in-chief` (its golden set is the author's own writing),
+  `cost-preflight` (built on an internal incident), and the App Store release family and the
+  teaching-film team (both wired to private infrastructure). `learning-loop` stays held (see 0.2.1).
+- Third-party packs installed alongside (gstack, hyperframes, link-cli, gsap, a vendored canvas
+  animation kit, and MIT skills by other authors) are theirs to publish, not ours.
+
 ## [0.2.1] - 2026-08-16
 
 ### Added

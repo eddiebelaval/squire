@@ -19,13 +19,13 @@ Create MDX file, commit to id8labs-hub repo, and trigger Vercel deploy.
    - Generate slug from title if not provided (kebab-case)
 
 2. **Create MDX File**
-   - Location: `/Users/eddiebelaval/Development/id8labs-hub/core/content/essays/`
+   - Location: `<your-site>/core/content/essays/`
    - Filename: `{slug}.mdx`
    - Add/verify all required frontmatter fields
 
 3. **Git Operations**
    ```bash
-   cd /Users/eddiebelaval/Development/id8labs-hub
+   cd <your-site>
    git checkout main
    git pull origin main
    git add core/content/essays/{slug}.mdx

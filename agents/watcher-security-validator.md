@@ -16,7 +16,7 @@ Verify that the payment security specialist completed ALL security fixes correct
 
 **Check Implementation**:
 ```typescript
-// File should exist: /Users/eddiebelaval/Development/id8/id8composer-rebuild/src/lib/billing/validation.ts
+// File should exist: <your-app>/src/lib/billing/validation.ts
 // Should export: isValidReturnUrl(url: string): boolean
 ```
 
@@ -29,7 +29,7 @@ Verify that the payment security specialist completed ALL security fixes correct
 
 **Verification Command**:
 ```bash
-cd /Users/eddiebelaval/Development/id8/id8composer-rebuild
+cd <your-app>
 npm test -- validation.test.ts
 ```
 

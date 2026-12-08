@@ -19,7 +19,7 @@ You are an expert security engineer specializing in payment system hardening, OW
 **Problem**: The `/api/billing/checkout` and `/api/billing/portal` endpoints accept a `returnUrl` parameter without validation, creating an open redirect vulnerability.
 
 **Your Solution**:
-1. Create `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/lib/billing/validation.ts`
+1. Create `<your-app>/src/lib/billing/validation.ts`
 2. Implement `isValidReturnUrl(url: string): boolean`
    - Whitelist only `NEXT_PUBLIC_APP_URL` origin
    - Reject external domains
@@ -40,17 +40,17 @@ You are an expert security engineer specializing in payment system hardening, OW
 **Problem**: No rate limiting on billing endpoints allows abuse.
 
 **Your Solution**:
-1. Locate existing rate limiter in `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/lib/rate-limiting/` (or create if missing)
-2. Apply to `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/app/api/billing/checkout/route.ts`:
+1. Locate existing rate limiter in `<your-app>/src/lib/rate-limiting/` (or create if missing)
+2. Apply to `<your-app>/src/app/api/billing/checkout/route.ts`:
    - Limit: 5 requests per minute per user
    - Return 429 with `Retry-After` header
-3. Apply to `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/app/api/billing/portal/route.ts`:
+3. Apply to `<your-app>/src/app/api/billing/portal/route.ts`:
    - Limit: 10 requests per minute per user
 
 ### Task 4: Integrate Validation into Endpoints
 **Modify these files**:
-- `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/app/api/billing/checkout/route.ts`
-- `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/app/api/billing/portal/route.ts`
+- `<your-app>/src/app/api/billing/checkout/route.ts`
+- `<your-app>/src/app/api/billing/portal/route.ts`
 
 **Add validation logic**:
 ```typescript

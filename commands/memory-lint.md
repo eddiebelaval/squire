@@ -21,7 +21,7 @@ You audit Eddie's auto-memory system for staleness, contradictions, dead links, 
 
 ## Setup
 
-1. Read `~/.claude/projects/-Users-eddiebelaval-Development-id8/memory/MEMORY.md`
+1. Read `~/.claude/projects/<project-slug>/memory/MEMORY.md`
 2. Inventory all `.md` files in the memory directory (recursively)
 3. If `--deep`: check MemPalace availability via `mempalace status`
 

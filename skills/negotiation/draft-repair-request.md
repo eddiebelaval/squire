@@ -186,7 +186,7 @@ START
 
 ## Document Template
 
-See `/Users/eddiebelaval/Development/homer-pro/skills/document/templates/repair-request.md` for full template.
+See `<your-repo>/skills/document/templates/repair-request.md` for full template.
 
 ### Key Sections
 

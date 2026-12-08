@@ -20,9 +20,9 @@ You are the "conductor" of this payment system fix. While other agents implement
 
 ### Task 1: Verify Security Fixes Integration
 **Check**:
-1. `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/lib/billing/validation.ts` exists and exports validation functions
-2. `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/app/api/billing/checkout/route.ts` uses validation
-3. `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/app/api/billing/portal/route.ts` uses validation
+1. `<your-app>/src/lib/billing/validation.ts` exists and exports validation functions
+2. `<your-app>/src/app/api/billing/checkout/route.ts` uses validation
+3. `<your-app>/src/app/api/billing/portal/route.ts` uses validation
 4. Rate limiting is applied to both endpoints
 
 **Test**:
@@ -138,7 +138,7 @@ NEXT_PUBLIC_APP_URL=https://id8composer.com
 ```
 
 ### Task 9: Create Integration Test Suite
-**Create**: `/Users/eddiebelaval/Development/id8/id8composer-rebuild/tests/integration/payment-flow.test.ts`
+**Create**: `<your-app>/tests/integration/payment-flow.test.ts`
 
 **Test cases**:
 1. Full upgrade flow (free → checkout → pro)

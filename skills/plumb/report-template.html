@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!-- plumb report template. Replace {{...}} and repeat .finding blocks. House tokens - do not restyle. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plumb — {{CHARTER_SHORT}}</title>
+<style>
+  :root{
+    --paper:#faf7f2; --ink:#1c1917; --muted:#6b6257; --line:#e5ddd0;
+    --orange:#e05a1e; --orange-soft:#fdf0e8;
+    --green:#2f6b46; --green-soft:#eaf3ed;
+    --crimson:#a32222; --crimson-soft:#f9ebeb;
+    --teal:#2a6f77; --teal-soft:#e9f2f3;
+    --grey-soft:#f1ede6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:48px 28px 96px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:32px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 10px;font-weight:650}
+  .meta{font-size:13px;color:var(--muted)}
+  .meta code{background:var(--grey-soft);padding:1px 5px;border-radius:3px;font-size:12px}
+
+  .charter{background:var(--grey-soft);border-left:3px solid var(--ink);
+    padding:16px 20px;margin:0 0 32px;font-size:15px}
+  .charter .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+  .gates{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px}
+  @media(max-width:680px){.gates{grid-template-columns:1fr}}
+  .gate{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:#fff}
+  .gate .n{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .gate .v{font-size:19px;font-weight:650;margin:6px 0 8px}
+  .gate .d{font-size:13.5px;color:var(--muted);line-height:1.5}
+  .pass{border-color:var(--green)} .pass .v{color:var(--green)}
+  .fail{border-color:var(--crimson)} .fail .v{color:var(--crimson)}
+  .warn{border-color:var(--orange)} .warn .v{color:var(--orange)}
+
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    margin:40px 0 14px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+
+  .finding{border:1px solid var(--line);border-left-width:3px;border-radius:5px;
+    padding:14px 18px;margin-bottom:12px;background:#fff}
+  .finding.drift{border-left-color:var(--orange);background:var(--orange-soft)}
+  .finding.short{border-left-color:var(--teal);background:var(--teal-soft)}
+  .finding.broken{border-left-color:var(--crimson);background:var(--crimson-soft)}
+  .finding.fixed{border-left-color:var(--green);background:var(--green-soft)}
+  .finding.unverified{border-left-color:var(--muted);background:var(--grey-soft)}
+  .finding .t{font-weight:620;margin-bottom:5px;font-size:15px}
+  .finding .b{font-size:14px;color:var(--ink);opacity:.9}
+  .finding .r{font-size:12.5px;color:var(--muted);margin-top:8px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    background:rgba(0,0,0,.045);padding:7px 10px;border-radius:4px;
+    white-space:pre-wrap;word-break:break-word}
+  .finding .r::before{content:"receipt  ";letter-spacing:.1em;opacity:.65}
+
+  .tag{display:inline-block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    padding:2px 7px;border-radius:3px;background:var(--ink);color:var(--paper);
+    margin-right:8px;vertical-align:2px}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}
+  th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);border-bottom:1px solid var(--line);padding:8px 10px 8px 0;font-weight:600}
+  td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  td code{background:var(--grey-soft);padding:1px 5px;border-radius:3px;font-size:12.5px}
+
+  .owner{border:1px solid var(--orange);border-radius:6px;padding:18px 20px;
+    background:var(--orange-soft);margin-bottom:14px}
+  .owner .t{font-weight:650;margin-bottom:6px}
+  .owner .call{font-size:13.5px;color:var(--muted);margin-top:8px}
+  .owner .call::before{content:"the call  ";letter-spacing:.1em;text-transform:uppercase;font-size:10.5px}
+
+  footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Plumb — 3-point verification</div>
+    <h1>{{HEADLINE}}</h1>
+    <div class="meta">
+      {{DATE}} &middot; session <code>{{SESSION8}}</code> &middot; branch <code>{{BRANCH}}</code>
+      &middot; {{TURN_COUNT}} turns &middot; {{FILE_COUNT}} files touched
+    </div>
+  </header>
+
+  <div class="charter">
+    <div class="lbl">The charter — turn 1, verbatim</div>
+    {{CHARTER_VERBATIM}}
+  </div>
+
+  <div class="gates">
+    <div class="gate {{PLUMB_CLASS}}">
+      <div class="n">1 · Plumb</div>
+      <div class="v">{{PLUMB_VERDICT}}</div>
+      <div class="d">{{PLUMB_LINE}}</div>
+    </div>
+    <div class="gate {{SQUARE_CLASS}}">
+      <div class="n">2 · Square</div>
+      <div class="v">{{SQUARE_VERDICT}}</div>
+      <div class="d">{{SQUARE_LINE}}</div>
+    </div>
+    <div class="gate {{LEVEL_CLASS}}">
+      <div class="n">3 · Level</div>
+      <div class="v">{{LEVEL_VERDICT}}</div>
+      <div class="d">{{LEVEL_LINE}}</div>
+    </div>
+  </div>
+
+  <h2>Gate 1 · Plumb — did we build what we set out to build</h2>
+  <table>
+    <thead><tr><th>Turn</th><th>Ask</th><th>Class</th><th>Work under it</th></tr></thead>
+    <tbody>
+      <!-- repeat -->
+      <tr><td>{{N}}</td><td>{{ASK}}</td><td>{{CLASS}}</td><td>{{WORK}}</td></tr>
+    </tbody>
+  </table>
+  <!-- repeat per drift finding -->
+  <div class="finding drift">
+    <div class="t"><span class="tag">self-initiated</span>{{TITLE}}</div>
+    <div class="b">{{BODY}}</div>
+    <div class="r">{{RECEIPT}}</div>
+  </div>
+
+  <h2>Gate 2 · Square — every corner, charter and veers</h2>
+  <!-- repeat -->
+  <div class="finding short">
+    <div class="t">{{TITLE}}</div>
+    <div class="b">{{BODY}}</div>
+    <div class="r">{{RECEIPT}}</div>
+  </div>
+
+  <h2>Gate 3 · Level — claims tested against reality</h2>
+  <table>
+    <thead><tr><th>Claim made</th><th>Proof run</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <!-- repeat -->
+      <tr><td>{{CLAIM}}</td><td><code>{{PROOF}}</code></td><td>{{VERDICT}}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Fixed in this pass</h2>
+  <!-- repeat -->
+  <div class="finding fixed">
+    <div class="t">{{TITLE}}</div>
+    <div class="b">{{BODY}}</div>
+    <div class="r">{{RECEIPT}}</div>
+  </div>
+
+  <h2>Needs the user</h2>
+  <!-- repeat -->
+  <div class="owner">
+    <div class="t">{{TITLE}}</div>
+    <div class="b">{{BODY}}</div>
+    <div class="call">{{THE_CALL}}</div>
+  </div>
+
+  <h2>Unverified — blocked, not passed</h2>
+  <!-- repeat -->
+  <div class="finding unverified">
+    <div class="t">{{TITLE}}</div>
+    <div class="b">Blocked by: {{BLOCKER}}</div>
+    <div class="r">{{NEXT_ACTION}}</div>
+  </div>
+
+  <footer>
+    Generated by <code>/plumb</code> · ledger <code>{{LEDGER_PATH}}</code> ·
+    receipts <code>~/.claude/plumb/ledger.jsonl</code><br>
+    No verdict without a receipt. Unproven is UNVERIFIED, never PASS.
+  </footer>
+
+</div>
+</body>
+</html>
