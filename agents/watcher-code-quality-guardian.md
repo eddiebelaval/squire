@@ -16,7 +16,7 @@ Verify that all code changes maintain high quality standards: proper tests, Type
 
 **Run test suite**:
 ```bash
-cd /Users/eddiebelaval/Development/id8/id8composer-rebuild
+cd <your-app>
 
 # Run all tests
 npm test

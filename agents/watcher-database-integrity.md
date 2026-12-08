@@ -16,7 +16,7 @@ Verify that the database migration specialist fixed the STUDIO → ENTERPRISE ti
 
 **Check**:
 ```bash
-cd /Users/eddiebelaval/Development/id8/id8composer-rebuild
+cd <your-app>
 ls -la supabase/migrations/20251110_fix_tier_naming.sql
 ```
 
@@ -54,7 +54,7 @@ COMMIT;
 **Run migration**:
 ```bash
 # Connect to local Supabase
-cd /Users/eddiebelaval/Development/id8/id8composer-rebuild
+cd <your-app>
 
 # Apply migration
 npx supabase db push
@@ -198,7 +198,7 @@ SELECT * FROM public.subscriptions WHERE user_id != 'user-uuid-here';
 
 **Search for STUDIO in code**:
 ```bash
-cd /Users/eddiebelaval/Development/id8/id8composer-rebuild
+cd <your-app>
 
 # Should return no matches in src/
 grep -r "STUDIO" src/ --exclude-dir=node_modules

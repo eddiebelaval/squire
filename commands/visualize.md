@@ -594,7 +594,7 @@ Include a small progress line below the tab header: `<span id="assess-progress" 
 
 **Prompt writing rules:**
 - Write prompts as if Eddie is pasting them directly into Claude Code
-- Include the project context ("In the DeepStack dashboard at ~/clawd/projects/kalshi-trading/dashboard/...")
+- Include the project context ("In the trading dashboard at ~/projects/dashboard/...")
 - Reference specific files and what to change
 - Keep prompts focused — one fix per prompt, not a kitchen sink
 - Use imperative voice ("Add...", "Fix...", "Refactor...", "Create...")
@@ -622,7 +622,7 @@ validate number ranges at the DB level. A direct API call could bypass
 the UI's min/max constraints.
 
 [PROMPT BLOCK]
-In the DeepStack dashboard at ~/clawd/projects/kalshi-trading/dashboard/,
+In the trading dashboard at ~/projects/dashboard/,
 add server-side min/max validation to the PATCH handler in
 app/api/strategies/[name]/config/route.ts. For each field in the
 overrides object, check the value against the corresponding configSchema
@@ -640,12 +640,8 @@ if validation fails. Run npm run build to verify after changes.
 
 **ALWAYS save to the artifacts directory:** `~/Development/artifacts/<project>/<topic>.html`
 
-Route to the correct project subfolder:
-- **Homer** artifacts: `~/Development/artifacts/homer/`
-- **DeepStack/Kalshi** artifacts: `~/Development/artifacts/deepstack/`
-- **HYDRA** artifacts: `~/Development/artifacts/hydra/`
-- **Pause** artifacts: `~/Development/artifacts/pause/`
-- **id8labs** artifacts: `~/Development/artifacts/id8labs/`
+Route to the correct project subfolder, one per project:
+- `~/Development/artifacts/<project>/` (for example `artifacts/my-app/`, `artifacts/research/`)
 - **Cross-project / general** artifacts: `~/Development/artifacts/_general/`
 
 If a project folder doesn't exist yet, create it with `mkdir -p` before writing.
@@ -664,7 +660,7 @@ After opening, ask if any section needs more detail, different layout, or additi
 /visualize Homer architecture
 /visualize how Supabase RLS works
 /visualize the deployment pipeline
-/visualize HYDRA job structure
+/visualize job-queue structure
 /visualize difference between prep-templates and doc-templates
 /visualize my project status across all repos
 ```

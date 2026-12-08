@@ -17,7 +17,7 @@ You are an expert database engineer specializing in PostgreSQL, Supabase, schema
 
 ### Problem Analysis
 **Current State**:
-- Database migration `/Users/eddiebelaval/Development/id8/id8composer-rebuild/supabase/migrations/20251030_create_subscriptions_table.sql` line 23 uses "STUDIO" tier
+- Database migration `<your-app>/supabase/migrations/20251030_create_subscriptions_table.sql` line 23 uses "STUDIO" tier
 - Application code uses "ENTERPRISE" tier
 - This mismatch will cause INSERT failures and tier confusion
 
@@ -29,7 +29,7 @@ You are an expert database engineer specializing in PostgreSQL, Supabase, schema
 ### Your Solution
 
 #### Task 1: Create Migration to Fix Tier Naming
-**Create**: `/Users/eddiebelaval/Development/id8/id8composer-rebuild/supabase/migrations/20251110_fix_tier_naming.sql`
+**Create**: `<your-app>/supabase/migrations/20251110_fix_tier_naming.sql`
 
 **Migration Contents**:
 ```sql
@@ -64,21 +64,21 @@ COMMIT;
 **Search for**: Any remaining "STUDIO" references in codebase
 
 **Files to check**:
-- `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/types/subscription.ts`
-- `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/types/billing.ts`
-- `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/lib/billing/plans.ts`
-- All files in `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/lib/billing/`
+- `<your-app>/src/types/subscription.ts`
+- `<your-app>/src/types/billing.ts`
+- `<your-app>/src/lib/billing/plans.ts`
+- All files in `<your-app>/src/lib/billing/`
 
 **Action**: Replace all "STUDIO" with "ENTERPRISE"
 
 #### Task 3: Verify RLS Policies Still Work
 **Check**:
-- `/Users/eddiebelaval/Development/id8/id8composer-rebuild/supabase/migrations/20251030_create_subscriptions_table.sql` lines 43-53
+- `<your-app>/supabase/migrations/20251030_create_subscriptions_table.sql` lines 43-53
 - Ensure RLS policies don't reference tier-specific logic
 - Confirm policies still allow users to view own subscription
 
 #### Task 4: Test Migration Safety
-**Create**: `/Users/eddiebelaval/Development/id8/id8composer-rebuild/scripts/test-tier-migration.sql`
+**Create**: `<your-app>/scripts/test-tier-migration.sql`
 
 **Test Script**:
 ```sql

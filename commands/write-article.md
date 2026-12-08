@@ -62,9 +62,9 @@ featured: false
 ---
 ```
 
-3. Save to: `/Users/eddiebelaval/Development/id8/id8labs/content/essays/<slug>.mdx`
+3. Save to: `<your-site>/content/essays/<slug>.mdx`
 4. Unless `--draft` flag was used, commit and push:
-   - `cd /Users/eddiebelaval/Development/id8/id8labs`
+   - `cd <your-site>`
    - `git add content/essays/<slug>.mdx`
    - `git commit -m "essay: <title>"`
    - Confirm with Eddie before pushing to main (auto-deploys to Vercel)
@@ -95,7 +95,7 @@ Claude: [Creates MDX, commits, confirms push]
 ```
 
 ## Notes
-- Articles go in `/Users/eddiebelaval/Development/id8/id8labs/content/essays/`
+- Articles go in `<your-site>/content/essays/`
 - Format: MDX with YAML frontmatter
 - Slug becomes the URL: `id8labs.app/writing/<slug>`
 - Vercel auto-deploys from main branch

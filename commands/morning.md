@@ -20,7 +20,7 @@ Read `~/.claude/MEMORY.md` for:
 - Current focus area
 - Any deadlines or reminders
 
-Read `~/.claude/projects/-Users-eddiebelaval-Development/memory/session-log.md` for:
+Read `~/.claude/projects/<project-slug>/memory/session-log.md` for:
 - What was worked on yesterday
 - Any unfinished tasks or blockers
 

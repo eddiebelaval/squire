@@ -23,7 +23,7 @@ Real-time monitoring dashboard for Ralph Loop autonomous AI sessions.
 ## Dashboard Location
 
 ```
-Directory: /Users/eddiebelaval/clawd/skills/ralph-loops/dashboard
+Directory: ~/.claude/skills/ralph-loops/dashboard
 URL: http://localhost:3939
 ```
 
@@ -31,19 +31,19 @@ URL: http://localhost:3939
 
 ### Development Mode (hot reload)
 ```bash
-cd /Users/eddiebelaval/clawd/skills/ralph-loops/dashboard
+cd ~/.claude/skills/ralph-loops/dashboard
 npm run dev
 ```
 
 ### Production Mode
 ```bash
-cd /Users/eddiebelaval/clawd/skills/ralph-loops/dashboard
+cd ~/.claude/skills/ralph-loops/dashboard
 npm start
 ```
 
 ### With PM2 (recommended for production)
 ```bash
-cd /Users/eddiebelaval/clawd/skills/ralph-loops/dashboard
+cd ~/.claude/skills/ralph-loops/dashboard
 pm2 start ecosystem.config.cjs
 pm2 status milo-dashboard
 pm2 logs milo-dashboard
@@ -84,7 +84,7 @@ kill $(lsof -t -i:3939)
 
 ### View Logs
 ```bash
-tail -f /Users/eddiebelaval/clawd/skills/ralph-loops/dashboard/logs/out.log
+tail -f ~/.claude/skills/ralph-loops/dashboard/logs/out.log
 ```
 
 ## Features

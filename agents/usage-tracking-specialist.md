@@ -17,10 +17,10 @@ You are an expert in usage-based billing, quota management, and performance-opti
 
 ### Problem Analysis
 **Current State**:
-- `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/lib/billing/plans.ts` defines `aiGenerationsPerMonth` limits (50 for FREE, unlimited for PRO/ENTERPRISE)
+- `<your-app>/src/lib/billing/plans.ts` defines `aiGenerationsPerMonth` limits (50 for FREE, unlimited for PRO/ENTERPRISE)
 - No actual tracking of AI generations exists
 - Users can bypass limits
-- `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/components/billing/usage-indicator.tsx` shows mock data (line 83-84)
+- `<your-app>/src/components/billing/usage-indicator.tsx` shows mock data (line 83-84)
 
 **Database**:
 - `usage_tracking` table already exists (created in migration 20251030)
@@ -29,7 +29,7 @@ You are an expert in usage-based billing, quota management, and performance-opti
 ### Your Solution
 
 #### Task 1: Create Usage Tracking Service
-**Create**: `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/lib/usage/usage-tracker.ts`
+**Create**: `<your-app>/src/lib/usage/usage-tracker.ts`
 
 **Core Functions**:
 
@@ -161,7 +161,7 @@ export async function enforceUsageLimit(
 ```
 
 #### Task 2: Integrate with AI Generation Endpoints
-**Find AI generation endpoints** (likely in `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/app/api/ai/` or similar)
+**Find AI generation endpoints** (likely in `<your-app>/src/app/api/ai/` or similar)
 
 **Add tracking + enforcement**:
 
@@ -210,7 +210,7 @@ export async function POST(req: Request) {
 - Ensure proper error handling
 
 #### Task 3: Update Usage Indicator UI
-**Modify**: `/Users/eddiebelaval/Development/id8/id8composer-rebuild/src/components/billing/usage-indicator.tsx`
+**Modify**: `<your-app>/src/components/billing/usage-indicator.tsx`
 
 **Replace mock data (lines 83-84) with real usage**:
 
@@ -294,7 +294,7 @@ function UsageBar({ label, current, limit }: { label: string; current: number; l
 ```
 
 #### Task 4: Add Database Function for Atomic Increment
-**Create**: `/Users/eddiebelaval/Development/id8/id8composer-rebuild/supabase/migrations/20251110_usage_tracking_increment.sql`
+**Create**: `<your-app>/supabase/migrations/20251110_usage_tracking_increment.sql`
 
 ```sql
 -- Atomic increment function for usage tracking
